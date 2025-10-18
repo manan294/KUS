@@ -1,3 +1,6 @@
+import { useMotionValueEvent, useScroll } from "motion/react";
+import * as motion from "motion/react-client"
+
 import React from 'react'
 
 const Work = () => {
@@ -11,6 +14,12 @@ const Work = () => {
         { url: "https://plus.unsplash.com/premium_photo-1671199850163-3558258bdb74?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=627", top: "65%", left: "55%", isActive: false },
     ]
 
+    const { scrollY } = useScroll()
+
+    useMotionValueEvent(scrollY, "change", (latest) => {
+        console.log("Page scroll: ", latest)
+    })
+
     return (
         <div className='w-full mt-10'>
             <div className='relative max-w-screen-xl mx-auto'>
@@ -20,7 +29,7 @@ const Work = () => {
                         (elem, index) =>
                         (elem.isActive && (
                             <img
-                            key={index}
+                                key={index}
                                 className='absolute w-55 h-55 rounded-lg -translate-x-[50%] -translate-y-[50%]'
                                 src={elem.url} style={{ top: elem.top, left: elem.left }}
                                 alt=""
