@@ -1,8 +1,51 @@
 import React from 'react'
+import { IoIosArrowRoundForward } from "react-icons/io";
 
-const Card = () => {
+const Card = ({ width, start, para, hover, texthover }) => {
   return (
-    <div className='w-1/2 bg-zinc-400 p-5 rounded-xl'>Card</div>
+    <div className={`w-1/2 bg-zinc-300 p-5 rounded-xl hover:${hover} hover:${texthover}  ${width} min-h-[27rem] flex flex-col justify-between`}>
+
+      <div>
+
+        <div className='w-full flex justify-between items-center'>
+          {start === true ? (
+          <h3> Get in touch</h3>
+          ):(
+          <h3> Up next: Culture</h3>
+          )}
+          <IoIosArrowRoundForward className='text-3xl' />
+        </div>
+
+        {start === true ? (
+
+          <h1 className='text-3xl font-medium mt-5'>Let's get to it <br />together</h1>
+
+        ) : (
+          <h1 className='text-3xl font-medium mt-5'>Who we are</h1>
+
+        )}
+      </div>
+
+
+      <div className='down w-full'>
+        {
+          start === true ? (
+            <>
+              <h1 className='text-5xl tracking-tight font-semibold leading-none'> Start Project</h1>
+              <button className='rounded-full py-1 mt-3 px-4 border-1'>Contact us</button>
+            </>
+
+          ):null
+        }
+
+
+        {
+          para && (
+            <p className='text-sm text-zinc-500'>Explore what drives our team</p>
+          )
+        }
+      </div>
+    </div>
   )
 }
 
