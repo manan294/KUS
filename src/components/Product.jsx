@@ -3,7 +3,7 @@ import Button from './Button'
 
 const Product = ({ val }) => {
   return (
-    <div className='w-full py-20 text-black bg-zinc-100 hover:bg-violet-600 rounded-lg mt-2 hover:text-white duration-800 border-b-2'>
+    <div className='w-full py-20 text-black bg-zinc-100 hover:bg-violet-600 rounded-2xl mt-2 hover:text-white duration-800 border-b-2'>
       <div className='max-w-screen-xl mx-auto flex items-center justify-between'>
         <h1 className='text-5xl w-1/5 capitalize font-medium'>{val.title}</h1>
         <div className='dets w-1/3'>

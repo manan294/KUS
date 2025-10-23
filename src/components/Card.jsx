@@ -3,7 +3,7 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 
 const Card = ({ width, start, para, hover, texthover }) => {
   return (
-    <div className={`w-1/2 bg-zinc-200 p-5 rounded-xl duration-600 hover:${hover} hover:${texthover}  ${width} min-h-[27rem] flex flex-col justify-between`}>
+    <div className={`w-1/2 bg-zinc-200 p-5 rounded-xl duration-700 transition-all hover:${hover} hover:${texthover}  ${width} min-h-[27rem] flex flex-col justify-between`}>
 
       <div>
 
