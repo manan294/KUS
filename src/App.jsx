@@ -22,7 +22,7 @@ const {scrollYProgress} = useScroll()
         // transformOrigin: "0%",
         background: 'linear-gradient(90deg, #6366F1, #A855F7, #EC4899)', 
       }}
-      className='h-3 w-full fixed top-0 left-0 bg-violet-600'>
+      className='h-[0.5vh] w-full fixed top-0 left-0 bg-violet-600'>
 
       </motion.div>
 
@@ -31,7 +31,7 @@ const {scrollYProgress} = useScroll()
       <Work/>
       <Stripes/>
       <Products/>
-      <Marquees/>
+      {/* <Marquees/> */}
       <Cards/>
     </div>
   )

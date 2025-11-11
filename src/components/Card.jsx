@@ -1,9 +1,16 @@
 import React from 'react'
 import { IoIosArrowRoundForward } from "react-icons/io";
+import {motion} from 'motion/react'
 
-const Card = ({ width, start, para, hover, texthover }) => {
+
+const Card = ({ width, start, para, hover="false" }) => {
   return (
-    <div className={`w-1/2 bg-zinc-200 p-5 rounded-xl duration-700 transition-all hover:${hover} hover:${texthover}  ${width} min-h-[27rem] flex flex-col justify-between`}>
+    <motion.div whileHover={
+    hover === "true"
+      ? { backgroundColor: "#7443ff", padding: "4vh", color: "white",duration:100,transition:"all" }
+      : { padding:"4vh",duration:0,transition:"all"}
+  } 
+    className={`w-1/2 bg-zinc-200 p-5 rounded-xl duration-700 transition-all ${width} min-h-[27rem] flex flex-col justify-between`}>
 
       <div>
 
@@ -41,11 +48,11 @@ const Card = ({ width, start, para, hover, texthover }) => {
 
         {
           para && (
-            <p className='text-base text-zinc-500'>Explore what drives our team</p>
+            <p  className='text-base text-zinc-500'>Explore what drives our team</p>
           )
         }
       </div>
-    </div>
+    </motion.div>
   )
 }
 

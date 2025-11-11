@@ -1,10 +1,27 @@
 import React from 'react'
+import {motion} from 'motion/react'
 
-const Marquee = ({imagesurl}) => {
+const Marquee = ({ imagesurl }) => {
   return (
-    <div className='flex w-full py-5   h-20 gap-20 whitespace-nowrap'>
-      {imagesurl.map((url,index) => <img key={index} src={url} className='w-30 flex-shrink-0'/> )}
-      {imagesurl.map((url,index) => <img key={index} src={url} className='flex-shrink-0'/> )}
+    <div className='flex w-full gap-40 overflow-auto '>
+
+
+      <motion.div 
+      initial={{x:"0"}} 
+      // animate={{x:"-100%"}}
+      transition={{ease:"linear",duration:10}}
+      className='flex w-full py-5 h-20 bg-blue-300'>
+        {imagesurl.map((url, index) => <img key={index} src={url} className='' />)}
+      </motion.div>
+
+     <motion.div 
+      initial={{x:"0"}} 
+      // animate={{x:"-100%"}}
+      transition={{ease:"linear",duration:10}}
+      className='flex w-full py-5 h-10 gap-20'>
+        {imagesurl.map((url, index) => <img key={index} src={url} className='' />)}
+      </motion.div>
+
     </div>
   )
 }
