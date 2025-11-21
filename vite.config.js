@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
   ],
-  base: "/Kus/",   // <-- ADD THIS LINE
+  base: "/KUS/",   // <-- ADD THIS LINE
 })
